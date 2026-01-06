@@ -1,0 +1,78 @@
+.details-container { padding: 8px; }
+.customer-info { 
+  background: #f8f9fa; 
+  padding: 16px; 
+  border-radius: 12px; 
+  margin-bottom: 20px; 
+}
+.customer-info p { margin: 4px 0; color: #555; }
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0 8px 8px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.product-info { display: flex; flex-direction: column; flex: 2; }
+.p-name { font-weight: 600; color: #2c3e50; }
+.p-price { font-size: 0.75rem; color: #7f8c8d; }
+.p-qty { flex: 0.5; text-align: center; font-weight: 600; }
+.p-total { flex: 1; text-align: right; font-weight: 700; color: #1a73e8; }
+
+.order-total-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 16px 8px;
+  background: #e3f2fd;
+  border-radius: 8px;
+}
+
+.grand-price { font-size: 1.4rem; font-weight: 800; color: #1565c0; }
+.btn-pill { border-radius: 24px !important; padding: 0 32px !important; }
+
+/* Status Styles */
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.status-created { background: #e3f2fd; color: #1565c0; }
+.status-approved { background: #fff3e0; color: #ef6c00; }
+
+.btn-pill {
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 13px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  padding: 0 16px !important;
+   border: 1px solid #ffcdd2;
+}
+.btn-c {
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 0 16px !important;
+  background-color: #eeeeee;
+  color: #616161;
+  border: 1px solid #e0e0e0;
+}

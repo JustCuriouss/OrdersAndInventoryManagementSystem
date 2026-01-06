@@ -1,0 +1,65 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title tabindex="-1" cdkFocusInitial>{{data.name}}</h2>
+    <mat-chip class="category-badge">{{data.categoryName}}</mat-chip>
+  </div>
+
+  <mat-dialog-content>
+    <div class="detail-layout">
+      <div class="image-placeholder">
+        <span>📦</span>
+      </div>
+      <div class="info-section">
+        <p class="sku"><strong>SKU:</strong> {{data.sku}}</p>
+        <div class="description-box">
+          <strong>Description:</strong>
+          <p>{{data.description || 'No description available for this product.'}}</p>
+        </div>
+        <p class="price-tag">{{data.price | currency:'INR'}}</p>
+        
+        <div class="stock-status">
+          @if (data.stock > 0) {
+            <span class="in-stock-text">{{data.stock}} units available in warehouse</span>
+          } @else {
+            <span class="out-of-stock-text">Currently Unavailable</span>
+          }
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-stroked-button mat-dialog-close class="close-btn">
+      CLOSE
+    </button>
+    
+    <div class="action-wrapper">
+      @if (data.stock === 0) {
+        <button mat-flat-button disabled class="add-btn-large out-of-stock-btn">
+          OUT OF STOCK
+        </button>
+      } @else {
+        @if (getQuantity() === 0) {
+          <button mat-flat-button color="primary" 
+                  class="add-btn-large" 
+                  [disabled]="!data.isActive"
+                  (click)="addToCart()">
+            ADD TO CART
+          </button>
+        } @else {
+          <div class="quantity-selector-large">
+            <button mat-mini-fab color="basic" class="qty-btn-circle" (click)="decrement()">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="qty-text">{{getQuantity()}}</span>
+            <button mat-mini-fab color="basic" class="qty-btn-circle" 
+                    [disabled]="getQuantity() >= data.stock"
+                    (click)="increment()">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        }
+      }
+    </div>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,51 @@
+<mat-toolbar class="top-nav mat-elevation-z2">
+  <div class="nav-left">
+    <span class="page-name">{{ getPageTitle() }}</span>
+  </div>
+
+  <div class="nav-right">
+    <button mat-icon-button class="nav-icon" [matMenuTriggerFor]="notifMenu">
+      <mat-icon [matBadge]="unreadCount()" 
+                [matBadgeHidden]="unreadCount() === 0" 
+                matBadgeColor="warn" 
+                matBadgeSize="small">notifications</mat-icon>
+    </button>
+
+    <mat-menu #notifMenu="matMenu" class="curvy-menu">
+      <div class="notif-header">Notifications</div>
+      
+      @if (notifications().length === 0) {
+        <div class="empty-notif">No new notifications</div>
+      }
+
+      <div class="notif-list">
+        @for (n of notifications(); track n.id) {
+          <div class="notif-row" [class.unread-item]="!n.isRead">
+            <div class="notif-content-wrapper">
+              <mat-icon class="type-icon" [color]="n.isRead ? '' : 'primary'">
+                {{ n.isRead ? 'drafts' : 'mail' }}
+              </mat-icon>
+              <div class="notif-text">
+                <p class="notif-msg">{{ n.message }}</p>
+                <span class="notif-time">{{ n.createdAt | date:'shortTime' }}</span>
+              </div>
+            </div>
+
+            @if (!n.isRead) {
+              <button mat-icon-button 
+                      color="primary" 
+                      title="Mark as read"
+                      (click)="handleMarkAsRead(n.id, $event)">
+                <mat-icon style="font-size: 18px;">check_circle</mat-icon>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </mat-menu>
+
+    <button mat-icon-button class="nav-icon" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

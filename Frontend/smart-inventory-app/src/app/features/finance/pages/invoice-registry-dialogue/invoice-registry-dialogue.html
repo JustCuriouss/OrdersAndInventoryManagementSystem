@@ -1,0 +1,62 @@
+<div class="invoice-paper">
+  <div class="invoice-header">
+    <div class="brand">
+      <mat-icon class="logo-icon">account_balance</mat-icon>
+      <div class="brand-text">
+        <h1>OFFICIAL INVOICE</h1>
+        <span>Order Management System</span>
+      </div>
+    </div>
+    <div class="status-box" [ngClass]="data.paymentStatus.toLowerCase()">
+      {{ data.paymentStatus }}
+    </div>
+  </div>
+
+  <mat-dialog-content>
+    <div class="meta-section">
+      <div class="info-block">
+        <span class="label">Invoice To:</span>
+        <span class="value">{{ data.customerName }}</span>
+        <span class="sub-value">{{ data.customerEmail }}</span>
+      </div>
+      <div class="info-block text-right">
+        <span class="label">Invoice Date:</span>
+        <span class="value">{{ data.invoiceDate | date:'mediumDate' }}</span>
+        <span class="label" style="margin-top: 8px;">Order Reference:</span>
+        <span class="value">#{{ data.orderId }}</span>
+      </div>
+    </div>
+
+    <div class="ledger-container">
+      <div class="ledger-header">
+        <span class="col-desc">Description</span>
+        <span class="col-qty">Qty</span>
+        <span class="col-price">Unit Price</span>
+        <span class="col-total">Total</span>
+      </div>
+
+      @for (item of data.items; track item.productId) {
+        <div class="ledger-row">
+          <span class="col-desc">{{ item.productName }}</span>
+          <span class="col-qty">{{ item.quantity }}</span>
+          <span class="col-price">{{ item.unitPrice | currency:'INR' }}</span>
+          <span class="col-total">{{ item.totalPrice | currency:'INR' }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="footer-summary">
+      <div class="summary-line grand-total">
+        <span>Grand Total Paid</span>
+        <span>{{ data.totalAmount | currency:'INR' }}</span>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="no-print">
+    <button mat-button (click)="close()">CLOSE</button>
+    <button mat-flat-button color="primary" class="btn-pill" (click)="printInvoice()">
+      <mat-icon>print</mat-icon> PRINT INVOICE
+    </button>
+  </mat-dialog-actions>
+</div>

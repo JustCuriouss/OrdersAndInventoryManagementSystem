@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Manual Assignment - Order #{{data.orderId}}</h2>
+    <mat-dialog-content>
+      @if (isLoading()) {
+        <div class="loading-container">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Finding eligible warehouses...</p>
+        </div>
+      } @else if (warehouses().length === 0) {
+        <p class="error-text">No warehouses currently have sufficient stock for all items in this order.</p>
+      } @else {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Select Available Warehouse</mat-label>
+          <mat-select (selectionChange)="selectedWarehouseId.set($event.value)">
+            @for (w of warehouses(); track w.warehouseId) {
+              <mat-option [value]="w.warehouseId">
+                {{w.warehouseName}} (Stock Available)
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button mat-dialog-close>Cancel</button>
+      <button mat-flat-button color="primary" 
+              [disabled]="!selectedWarehouseId() || isLoading()" 
+              (click)="confirm()">
+        Assign Order
+      </button>
+    </mat-dialog-actions>

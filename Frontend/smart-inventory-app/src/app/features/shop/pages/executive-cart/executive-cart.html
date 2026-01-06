@@ -1,0 +1,70 @@
+<div class="cart-container">
+  <div class="header-section">
+    <h2>Executive Checkout (Guest Sale)</h2>
+    <span class="item-count">{{ cart().length }} Items selected</span>
+  </div>
+
+  <div class="cart-layout">
+    <section class="cart-items">
+      @for (item of cart(); track item.productId) {
+        <div class="cart-item">
+          <div class="product-details">
+            <div class="img-stub">📦</div>
+            <div class="item-info">
+              <h4>{{ item.productName }}</h4>
+              <p class="unit-price">{{ item.unitPrice | currency:'INR' }} each</p>
+            </div>
+          </div>
+          
+          <div class="item-actions">
+            <div class="quantity-picker">
+              <button mat-mini-fab color="basic" class="qty-btn-circle" 
+                (click)="updateQty(item.productId, item.quantity - 1)">
+                <mat-icon>remove</mat-icon>
+              </button>
+              
+              <span class="qty-text">{{ item.quantity }}</span>
+              
+              <button mat-mini-fab color="basic" class="qty-btn-circle" 
+                (click)="updateQty(item.productId, item.quantity + 1)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+
+            <div class="price-section">
+              <span class="item-total">{{ item.totalPrice | currency:'INR' }}</span>
+              <button mat-icon-button color="warn" (click)="removeItem(item.productId)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">shopping_cart</mat-icon>
+          <p>No items added for this guest sale.</p>
+          <button mat-flat-button color="primary" routerLink="/shop/sales/catalog" class="btn-pill">
+            Return to Catalog
+          </button>
+        </div>
+      }
+    </section>
+
+    @if (cart().length > 0) {
+      <aside class="checkout-summary mat-elevation-z2">
+        <h3>Order Summary</h3>
+        <div class="summary-details">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>{{ totalAmount() | currency:'INR' }}</span>
+          </div>
+          <p class="note">Customer details will be required in the next step.</p>
+        </div>
+        
+        <button mat-flat-button color="primary" (click)="placeOrder()" class="btn-place-order btn-pill">
+          ENTER GUEST DETAILS
+        </button>
+      </aside>
+    }
+  </div>
+</div>

@@ -1,0 +1,4 @@
+    .full-width { width: 100%; }
+    .form-row { display: flex; gap: 10px; margin-bottom: 5px; }
+    .split > * { flex: 1; }
+    .three-split > * { flex: 1; }

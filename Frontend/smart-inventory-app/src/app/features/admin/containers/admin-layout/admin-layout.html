@@ -1,0 +1,42 @@
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <mat-icon class="brand-icon">admin_panel_settings</mat-icon>
+        <span class="brand-text">Admin Panel</span>
+      </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">System Management</div>
+      
+      <a routerLink="/admin/users" routerLinkActive="active">
+        <mat-icon>group</mat-icon>
+        <span>Users</span>
+      </a>
+      
+      <a routerLink="/admin/products" routerLinkActive="active">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Products</span>
+      </a>
+      
+      <a routerLink="/admin/categories" routerLinkActive="active">
+        <mat-icon>category</mat-icon>
+        <span>Categories</span>
+      </a>
+      
+      <a routerLink="/admin/warehouses" routerLinkActive="active">
+        <mat-icon>domain</mat-icon>
+        <span>Warehouses</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-container">
+    <app-top-nav></app-top-nav>
+
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

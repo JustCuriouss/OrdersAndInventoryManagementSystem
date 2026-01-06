@@ -1,0 +1,119 @@
+.admin-wrapper { 
+  display: flex; 
+  height: 100vh;
+  background-color: #f1f5f9; /* The gutter color seen in gaps */
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar Styling - Slate 900 Theme */
+.admin-sidebar {
+  width: 260px;
+  background: #0f172a; 
+  color: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.sidebar-header { 
+  padding: 2rem 1.5rem; 
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  color: #8b5cf6; /* Violet accent for Admin */
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.brand-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-section-label {
+  padding: 1.5rem 1.5rem 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.sidebar-nav a mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+}
+
+.sidebar-nav a.active {
+  background: #1e293b; /* Slate 800 */
+  color: white;
+}
+
+.sidebar-nav a.active mat-icon {
+  color: #8b5cf6; /* Violet active icon */
+}
+
+/* Main Content Floating Card */
+.admin-content {
+  flex: 1;
+  overflow-y: auto;
+  
+  /* Alignment with Top Nav Pill */
+  margin: 0 20px 20px 20px;
+  
+  /* The Card Design */
+  background: white; 
+  border-radius: 16px; 
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  
+  /* Internal Spacing for your tables/forms */
+  padding: 24px;
+  box-sizing: border-box;
+}

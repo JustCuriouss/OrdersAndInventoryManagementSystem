@@ -1,0 +1,66 @@
+.header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.status-filter {
+  width: 180px;
+}
+
+.search-field {
+  width: 300px;
+}
+
+
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+
+/* Color Coding based on the data-status attribute */
+.status-chip[data-status="New"] {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #bbdefb;
+}
+
+.status-chip[data-status="Approved"] {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.status-chip[data-status="Packed"] {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border: 1px solid #ffe0b2;
+}
+
+.status-chip[data-status="Delivered"] {
+  background-color: #e0f2fe; /* Light Blue background */
+  color: #0369a1;            /* Deep Blue text for readability */
+  border: 1px solid #bae6fd; /* Subtle border for definition */
+}
+
+.status-chip[data-status="Shipped"] {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+  border: 1px solid #e1bee7;
+}
+
+.status-chip[data-status="Rejected"] {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+.status-chip[data-status="Cancelled"] {
+  background-color: #eeeeee;
+  color: #616161;
+  border: 1px solid #e0e0e0;
+}

@@ -1,0 +1,47 @@
+<div class="details-container">
+  <h2 mat-dialog-title>Order Summary #{{data.orderId}}</h2>
+  
+  <mat-dialog-content>
+    <div class="customer-info" tabindex="-1" cdkFocusInitial>
+      <p><strong>Customer:</strong> {{data.customerName}}</p>
+      <p><strong>Date:</strong> {{data.orderDate | date:'medium'}}</p>
+      <span class="status-pill" [class]="'status-' + data.orderStatus.toLowerCase()">
+        {{data.orderStatus}}
+      </span>
+    </div>
+
+    <div class="items-list">
+      <div class="item-header">
+        <span>Product</span>
+        <span>Qty</span>
+        <span>Total</span>
+      </div>
+      
+      @for (item of data.items; track item.productId) {
+        <div class="item-row">
+          <div class="product-info">
+            <span class="p-name">{{item.productName}}</span>
+            <span class="p-price">{{item.unitPrice | currency:'INR'}} each</span>
+          </div>
+          <span class="p-qty">x{{item.quantity}}</span>
+          <span class="p-total">{{item.totalPrice | currency:'INR'}}</span>
+        </div>
+      }
+    </div>
+
+    <div class="order-total-footer">
+      <span>Grand Total</span>
+      <span class="grand-price">{{data.totalAmount | currency:'INR'}}</span>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close class="btn-c">CLOSE</button>
+
+    @if (isCancellable(data.orderStatus)) {
+      <button mat-button color="warn" class="btn-pill" (click)="cancelOrder()">
+        CANCEL
+      </button>
+    }
+  </mat-dialog-actions>
+</div>

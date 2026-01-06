@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Edit Role</h2>
+    <mat-dialog-content>
+      <p>Select a new role for <strong>{{ data.user.fullName }}</strong>:</p>
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="selectedRole">
+          @for (role of data.availableRoles; track role) {
+            <mat-option [value]="role">{{ role }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="onCancel()">Cancel</button>
+      <button mat-flat-button color="primary" (click)="onSave()">Save</button>
+    </mat-dialog-actions>

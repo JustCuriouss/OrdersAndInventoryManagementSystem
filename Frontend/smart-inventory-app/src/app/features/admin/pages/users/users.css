@@ -1,0 +1,92 @@
+.page-container {
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.search-field {
+  width: 320px;
+  font-size: 14px;
+}
+
+/* Perfect alignment: remove invisible space for hints/errors */
+::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.table-wrapper {
+  overflow: auto; 
+  border-radius: 8px;
+  background: white;
+  max-height: 75vh;
+  width: fit-content; /* Shrink to fit content */
+  min-width: 100%;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  position: relative;
+}
+
+table {
+  width: max-content; /* Columns only take space they need */
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.mat-mdc-header-cell {
+  background-color: #f8fafc !important;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.025em;
+  padding: 16px 24px !important;
+  white-space: nowrap;
+}
+
+.mat-mdc-cell {
+  padding: 12px 24px !important;
+  white-space: nowrap;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* Status Badges - Unified Look */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: #fee2e2; /* Light red for Inactive */
+  color: #991b1b;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.status-badge.active {
+  background-color: #dcfce7; /* Light green for Active */
+  color: #166534;
+}
+
+.action-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

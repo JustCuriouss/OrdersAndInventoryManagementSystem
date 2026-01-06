@@ -1,0 +1,16 @@
+.full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.error-text {
+    color: #f44336;
+    padding: 10px 0;
+}

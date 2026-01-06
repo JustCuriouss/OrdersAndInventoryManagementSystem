@@ -1,0 +1,121 @@
+.page-container {
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.search-field {
+  width: 320px;
+  font-size: 14px;
+}
+::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+/* Updated Table Wrapper for Dynamic Width & Sticky Header */
+.table-wrapper {
+  overflow: auto; 
+  border-radius: 8px;
+  background: white;
+  max-height: 75vh;
+  width: fit-content;
+  min-width: 100%;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.mat-mdc-header-cell {
+  background-color: #f8fafc !important;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.025em;
+  padding: 16px 24px !important;
+  white-space: nowrap;
+}
+
+.mat-mdc-cell {
+  padding: 12px 24px !important;
+  white-space: nowrap;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* Handle long descriptions with the same "lighter" look */
+.description-cell {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Status Badges - Matching your User Page */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: #fee2e2; /* Light red for Inactive */
+  color: #991b1b;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.status-badge.active {
+  background-color: #dcfce7; /* Light green for Active */
+  color: #166534;
+}
+
+/* Reorder Warning Badge */
+.reorder-warning {
+  color: #ef4444;
+  font-weight: 700;
+  background: #fef2f2;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Action alignment */
+.action-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button[mat-flat-button] {
+  height: 48px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.description-text {
+  width: 180px;
+  display: inline-block;
+  font-weight: 500;
+  color: #334155;
+  font-size: 14px;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}

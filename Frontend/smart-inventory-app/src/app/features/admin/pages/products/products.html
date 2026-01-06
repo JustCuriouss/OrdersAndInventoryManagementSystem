@@ -1,0 +1,86 @@
+<div class="page-container">
+  <header class="page-header">
+    <h2>Product Management</h2>
+    <div class="header-actions">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Products</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Ex. SKU or Name" #input>
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" (click)="openProductDialog()">
+        <mat-icon style="margin-right: 4px;">add</mat-icon> Add Product
+      </button>
+    </div>
+  </header>
+
+  <div class="table-wrapper mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource" matSort>
+
+      <ng-container matColumnDef="sku">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> SKU </th>
+        <td mat-cell *matCellDef="let p" style="font-family: monospace; font-weight: 600;"> {{p.sku}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Product </th>
+        <td mat-cell *matCellDef="let p" style="font-weight: 500;"> {{p.name}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Description </th>
+        <td mat-cell *matCellDef="let p">
+          <span class="description-text" [matTooltip]="p.description" matTooltipPosition="below">
+            {{p.description}}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="categoryName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Category </th>
+        <td mat-cell *matCellDef="let p" style="font-weight: 500;"> {{p.categoryName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Price </th>
+        <td mat-cell *matCellDef="let p">
+          <span style="font-weight: 500;">₹</span>{{p.price | number:'1.2-2'}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="reorderLevel">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Reorder Level </th>
+        <td mat-cell *matCellDef="let p" style="font-weight: 500;">
+          <span [class.reorder-warning]="p.reorderLevel > 50"> {{p.reorderLevel}} </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header sticky> Status </th>
+        <td mat-cell *matCellDef="let p" style="font-weight: 500;">
+          <span class="status-badge" [class.active]="p.isActive">
+            {{ p.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef sticky>  </th>
+        <td mat-cell *matCellDef="let p">
+          <div class="action-container">
+            <button mat-icon-button color="primary" (click)="openProductDialog(p)" matTooltip="Edit Product">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <mat-slide-toggle color="primary" [checked]="p.isActive" (change)="toggleProductStatus(p)">
+            </mat-slide-toggle>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]" class="table-wrapper" style="margin-top: 8px;"></mat-paginator>
+</div>

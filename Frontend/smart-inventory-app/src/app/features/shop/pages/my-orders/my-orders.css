@@ -1,0 +1,215 @@
+.page-container {
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-field {
+  width: 320px;
+  font-size: 14px;
+}
+
+::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* Changed to 100% width */
+.table-wrapper {
+  overflow: auto; 
+  border-radius: 8px 8px 0 0; /* Rounded top corners only */
+  background: white;
+  max-height: 75vh;
+  width: 100%; 
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  position: relative;
+}
+
+/* Table spans full width */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mat-mdc-header-cell {
+  background-color: #f8fafc !important;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.025em;
+  padding: 16px 24px !important;
+  white-space: nowrap;
+}
+
+.mat-mdc-cell {
+  padding: 12px 24px !important;
+  white-space: nowrap;
+  color: #334155;
+  font-size: 14px;
+}
+
+.order-id-text {
+  font-family: monospace;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.status-badge[data-status="New"] {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #bbdefb;
+}
+
+.status-badge[data-status="Delivered"] {
+  background-color: #e0f2fe; /* Light Blue background */
+  color: #0369a1;            /* Deep Blue text for readability */
+  border: 1px solid #bae6fd; /* Subtle border for definition */
+}
+
+.status-badge[data-status="Approved"] {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.status-badge[data-status="Packed"] {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border: 1px solid #ffe0b2;
+}
+
+.status-badge[data-status="Shipped"] {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+  border: 1px solid #e1bee7;
+}
+
+.status-badge[data-status="Rejected"] {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+.status-badge[data-status="Cancelled"] {
+  background-color: #eeeeee;
+  color: #616161;
+  border: 1px solid #e0e0e0;
+}
+
+.action-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dense-button {
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 13px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  padding: 0 16px !important;
+   border: 1px solid #ffcdd2;
+}
+
+/* Paginator sticks to bottom of table with 100% width */
+.full-width-paginator {
+  display: block;
+  width: 100%;
+  border-top: 1px solid #f1f5f9;
+  border-radius: 0 0 8px 8px; /* Rounded bottom corners only */
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.loading-shade {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6366f1;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clickable-row:hover {
+  background-color: #f8fafc !important; /* Light slate hover effect */
+}
+
+/* Ensure buttons inside the row don't trigger the row click if you click them specifically */
+.action-container button {
+  position: relative;
+  z-index: 2;
+}
+
+.payment-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Payment Status Colors */
+.pay-paid {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.pay-pending {
+  background-color: #fff3e0;
+  color: #ef6c00;
+  border: 1px solid #ffe0b2;
+}
+
+.pay-failed {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* Mobile Tweak */
+@media (max-width: 768px) {
+  .mat-column-paymentStatus {
+    display: none; /* Hide on small screens to prevent crowding */
+  }
+}

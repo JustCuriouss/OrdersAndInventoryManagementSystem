@@ -1,0 +1,45 @@
+<div class="invoice-container">
+  <div class="receipt-header">
+    <mat-icon class="success-icon">check_circle</mat-icon>
+    <h2>Payment Successful</h2>
+    <p class="invoice-no">Invoice #{{data.invoiceId}}</p>
+  </div>
+
+  <mat-dialog-content>
+    <div class="billing-info">
+      <div>
+        <span class="label">Billed To</span>
+        <span class="val">{{data.customerName}}</span>
+        <span class="sub-val">{{data.customerEmail}}</span>
+      </div>
+      <div class="text-right">
+        <span class="label">Date</span>
+        <span class="val">{{data.invoiceDate | date:'mediumDate'}}</span>
+      </div>
+    </div>
+
+    <div class="invoice-items">
+      @for (item of data.items; track item.productId) {
+        <div class="line-item">
+          <span>{{item.productName}} (x{{item.quantity}})</span>
+          <span>{{item.totalPrice | currency:'INR'}}</span>
+        </div>
+      }
+    </div>
+
+    <div class="total-section">
+      <div class="total-row">
+        <span>Amount Paid</span>
+        <span class="grand-total">{{data.totalAmount | currency:'INR'}}</span>
+      </div>
+      <span class="payment-status-tag">{{data.paymentStatus}}</span>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="center">
+    <button mat-flat-button color="primary" class="btn-pill" (click)="printInvoice()">
+      <mat-icon>print</mat-icon> PRINT RECEIPT
+    </button>
+    <button mat-button mat-dialog-close>CLOSE</button>
+  </mat-dialog-actions>
+</div>

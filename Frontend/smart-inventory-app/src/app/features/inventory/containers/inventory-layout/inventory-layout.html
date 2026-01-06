@@ -1,0 +1,36 @@
+<div class="inventory-shell">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <mat-icon class="brand-icon">settings_suggest</mat-icon>
+        <span class="brand-text">Operations</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Management</div>
+      
+      <a routerLink="/inventory" [class.active]="isInventoryActive()">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Inventory</span>
+      </a>
+
+      <a routerLink="/inventory/analytics" routerLinkActive="active">
+        <mat-icon>insights</mat-icon>
+        <span>Analytics</span>
+      </a>
+
+      <a routerLink="/inventory/fulfillment" routerLinkActive="active">
+        <mat-icon>local_shipping</mat-icon>
+        <span>Fulfillment</span>
+      </a>      
+    </nav>
+  </aside>
+
+  <div class="main-container">
+    <app-top-nav></app-top-nav>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="catalog-wrapper">
+  <div class="header">
+    <div class="title-area">
+      <h2>Product Catalog</h2>
+    </div>
+
+    <div class="filter-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search products...</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput (input)="onSearch($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="category-field">
+        <mat-label>Category</mat-label>
+        <mat-select (selectionChange)="onCategoryChange($event.value)">
+          <mat-option value="">All Categories</mat-option>
+          @for (cat of categories(); track cat.categoryId) {
+          <mat-option [value]="cat.categoryId">{{ cat.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    @for (product of pagedProducts(); track product.productId) {
+    <div class="product-card" (click)="openDetails(product)">
+      <div class="card-image">
+        <mat-chip class="category-chip">{{ product.categoryName }}</mat-chip>
+        <span class="box-icon">📦</span>
+      </div>
+
+      <div class="card-content">
+        <h3 class="product-title">{{ product.name }}</h3>
+        <p class="product-sku">{{ product.sku }}</p>
+        <p class="product-price">{{ product.price | currency:'INR' }}</p>
+
+        <div class="stock-info">
+          @if (product.stock > 0) {
+          <span class="in-stock">{{ product.stock }} units left</span>
+          } @else {
+          <span class="out-of-stock">Out of Stock</span>
+          }
+        </div>
+      </div>
+
+      <div class="card-actions">
+        @if (product.stock === 0) {
+        <button mat-flat-button disabled class="add-btn disabled-btn">
+          OUT OF STOCK
+        </button>
+        } @else {
+        @if (getItemQuantity(product.productId) === 0) {
+        <button mat-flat-button color="primary" class="add-btn" (click)="addToCart(product, $event)">
+          ADD TO CART
+        </button>
+        } @else {
+        <div class="quantity-selector" (click)="$event.stopPropagation()">
+          <button mat-mini-fab color="basic" class="qty-btn-circle" (click)="decrement(product.productId, $event)">
+            <mat-icon>remove</mat-icon>
+          </button>
+
+          <span class="qty-display">{{ getItemQuantity(product.productId) }}</span>
+
+          <button mat-mini-fab color="basic" class="qty-btn-circle"
+            [disabled]="getItemQuantity(product.productId) >= product.stock" (click)="increment(product, $event)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+        }
+        }
+      </div>
+    </div>
+    } @empty {
+    <div class="empty-results">
+      <p>{{ isLoading() ? 'Loading items...' : 'No products found.' }}</p>
+    </div>
+    }
+  </div>
+
+  <mat-paginator [length]="filteredProducts().length" [pageSize]="pageSize" [pageSizeOptions]="[4, 8, 12, 24]"
+    (page)="updatePage($event)">
+  </mat-paginator>
+</div>

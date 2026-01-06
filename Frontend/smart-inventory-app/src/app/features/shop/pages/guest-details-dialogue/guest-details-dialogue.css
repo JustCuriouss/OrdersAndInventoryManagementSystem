@@ -1,0 +1,22 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.btn-pill {
+    border-radius: 24px !important;
+    padding: 0 32px !important;
+    height: 44px !important;
+    font-weight: 600 !important;
+}
+
+.success-snackbar {
+  background: #2e7d32 !important;
+  color: white !important;
+}

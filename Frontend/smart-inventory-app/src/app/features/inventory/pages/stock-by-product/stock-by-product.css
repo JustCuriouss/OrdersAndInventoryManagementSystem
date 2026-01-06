@@ -1,0 +1,67 @@
+.page-header {
+  margin-bottom: 24px;
+}
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-badge[data-status="In Stock"] { background: #e6f4ea; color: #1e7e34; }
+.status-badge[data-status="Low Stock"] { background: #fff4e5; color: #b76e00; }
+.status-badge[data-status="Out of Stock"] { background: #fce8e6; color: #d93025; }  
+
+.header-title-row {
+  margin-bottom: 8px;
+}
+
+.header-title-row h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between; /* Pushes children to far ends */
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.add-btn {
+  height: 54px; /* Matches form field height */
+  border-radius: 8px;
+  margin-bottom: 22px; /* Aligns with the input's layout padding */
+  font-weight: 600;
+}
+
+.search-field {
+  width: 320px;
+}
+
+.select-field {
+  min-width: 280px;
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.text-muted {
+  color: #64748b;
+  font-size: 0.9rem;
+}

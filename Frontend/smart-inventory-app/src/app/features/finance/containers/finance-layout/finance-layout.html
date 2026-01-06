@@ -1,0 +1,37 @@
+<div class="finance-wrapper">
+  <aside class="finance-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <mat-icon class="brand-icon">account_balance</mat-icon>
+        <span class="brand-text">Finance Panel</span>
+      </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Accounting</div>
+      
+      <a routerLink="/finance/invoices" routerLinkActive="active">
+        <mat-icon>receipt_long</mat-icon>
+        <span>Invoice Registry</span>
+      </a>
+      
+      <!-- <a routerLink="/finance/reports" routerLinkActive="active" class="disabled-link">
+        <mat-icon>insert_chart</mat-icon>
+        <span>Revenue Reports</span>
+      </a>
+      
+      <a routerLink="/finance/payouts" routerLinkActive="active" class="disabled-link">
+        <mat-icon>payments</mat-icon>
+        <span>Payouts</span>
+      </a> -->
+    </nav>
+  </aside>
+
+  <div class="main-container">
+    <app-top-nav></app-top-nav>
+
+    <main class="finance-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

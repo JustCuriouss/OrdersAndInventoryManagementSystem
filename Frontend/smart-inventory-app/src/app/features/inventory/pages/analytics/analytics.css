@@ -1,0 +1,159 @@
+.page-container { background: transparent; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.stat-card, .content-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.card-header h3 {
+  margin: 0 0 20px 0;
+  font-size: 0.9rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.stat-card { display: flex; align-items: center; gap: 16px; transition: transform 0.2s; }
+.stat-card:hover { transform: translateY(-4px); border-color: #10b981; }
+
+.stat-icon-wrapper {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.revenue-bg { background: #ecfdf5; color: #059669; }
+.asset-bg { background: #fffbeb; color: #d97706; }
+.units-bg { background: #eff6ff; color: #2563eb; }
+
+.stat-label { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+.stat-value { margin: 0; font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+
+.fulfillment-flow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0;
+}
+.flow-item { text-align: center; min-width: 60px; }
+.flow-count { display: block; font-size: 1.3rem; font-weight: 800; color: #475569; }
+.flow-count.in-transit { color: #d97706; }
+.flow-count.success { color: #10b981; }
+.flow-label { font-size: 0.65rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+.flow-line { flex: 1; height: 2px; background: #e2e8f0; margin: 0 10px 15px 10px; }
+
+.cancelled-footer {
+  margin-top: 15px; padding-top: 15px; border-top: 1px dashed #fee2e2;
+  display: flex; align-items: center; gap: 8px; color: #b91c1c; font-size: 0.8rem; font-weight: 600;
+}
+
+.cat-row { margin-bottom: 16px; }
+.cat-meta { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+.cat-title-group { display: flex; flex-direction: column; }
+.cat-qty-subtitle { font-size: 0.7rem; color: #94a3b8; font-weight: 500; }
+.progress-container { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: #10b981; border-radius: 4px; }
+
+.table-section { background: white; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; }
+.section-header { padding: 20px; border-bottom: 1px solid #f1f5f9; }
+.units-badge { background: #f1f5f9; padding: 4px 12px; border-radius: 20px; font-weight: 700; }
+.revenue-cell { font-weight: 700; color: #059669; }
+
+.loader { display: flex; justify-content: center; align-items: center; height: 300px; }
+
+::ng-deep .mat-mdc-header-cell {
+  background: #f8fafc !important; color: #64748b !important;
+  font-weight: 700 !important; text-transform: uppercase; font-size: 0.75rem;
+}
+
+@media (max-width: 1100px) { .middle-grid { grid-template-columns: 1fr; } }
+
+/* Container Logic */
+.fulfillment-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.main-flow {
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 20px;
+}
+
+.exception-flow {
+  justify-content: flex-start;
+  gap: 40px;
+}
+
+.flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.flow-count {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.flow-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.flow-line {
+  flex: 1;
+  height: 2px;
+  background: #e2e8f0;
+  margin-bottom: 20px; /* Align line with the middle of counts */
+}
+
+/* YOUR COLOR PALETTE INTEGRATION */
+
+/* New/Created */
+.status-new .flow-count { color: #1976d2; }
+.status-new .flow-label { color: #1976d2; opacity: 0.8; }
+
+/* Approved */
+.status-approved .flow-count { color: #2e7d32; }
+.status-approved .flow-label { color: #2e7d32; opacity: 0.8; }
+
+/* Packed */
+.status-packed .flow-count { color: #ef6c00; }
+.status-packed .flow-label { color: #ef6c00; opacity: 0.8; }
+
+/* Shipped */
+.status-shipped .flow-count { color: #7b1fa2; }
+.status-shipped .flow-label { color: #7b1fa2; opacity: 0.8; }
+
+/* Delivered (Defaulting to Emerald as it's the final success) */
+.status-delivered .flow-count { color: #059669; }
+.status-delivered .flow-label { color: #059669; opacity: 0.8; }
+
+/* Rejected */
+.status-rejected .flow-count { color: #c62828; }
+.status-rejected .flow-label { color: #c62828; opacity: 0.8; }
+
+/* Cancelled */
+.status-cancelled .flow-count { color: #616161; }
+.status-cancelled .flow-label { color: #616161; opacity: 0.8; }

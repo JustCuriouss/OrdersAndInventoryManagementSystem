@@ -1,0 +1,31 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 400px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row mat-form-field {
+    flex: 1;
+}
+
+/* Hide the prefix by default */
+.price-field .currency-prefix {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Show the prefix only when the field is focused OR has a value */
+.price-field.mat-form-field-should-float .currency-prefix,
+.price-field.mat-focused .currency-prefix {
+    opacity: 1;
+}

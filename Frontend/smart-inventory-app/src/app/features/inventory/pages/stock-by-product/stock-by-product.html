@@ -1,0 +1,93 @@
+<div class="page-container">
+  <header class="page-header">
+  <div >
+    <h2>Inventory Distribution</h2>
+  </div>
+  
+  <div class="header-actions">
+    <mat-form-field appearance="outline" class="select-field">
+      <mat-label>Select Product to View</mat-label>
+      <mat-select (selectionChange)="onProductChange($event.value)">
+        @for (p of products(); track p.productId) {
+          <mat-option [value]="p.productId">[{{p.sku}}] {{p.name}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="search-group">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Warehouses</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search Warehouse" [disabled]="!selectedProductId()">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <button mat-flat-button color="accent" 
+              class="add-btn"
+              [disabled]="!selectedProductId()"
+              (click)="openAddToWarehouse()">
+        <mat-icon>add_business</mat-icon>
+        Add to Warehouse
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="mat-elevation-z8 table-wrapper">
+    <table mat-table [dataSource]="dataSource" matSort>
+      
+      <ng-container matColumnDef="warehouseName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Warehouse </th>
+        <td mat-cell *matCellDef="let s"> {{s.warehouseName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Total </th>
+        <td mat-cell *matCellDef="let s"> {{s.quantity}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="allocatedQuantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Allocated </th>
+        <td mat-cell *matCellDef="let s" class="text-muted"> {{s.allocatedQuantity}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="availableQuantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Available </th>
+        <td mat-cell *matCellDef="let s"> <span class="available-count">{{s.availableQuantity}}</span> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+        <td mat-cell *matCellDef="let s">
+          <span class="status-badge" [attr.data-status]="s.status">
+            {{s.status}}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let s">
+          <button mat-icon-button color="primary" 
+                  (click)="openAddStockDialog(s)" 
+                  matTooltip="Add Stock">
+            <mat-icon>add_circle</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="6" style="text-align: center; padding: 40px;">
+          @if (selectedProductId()) {
+            No stock records found for this product.
+          } @else {
+            Select a product from the dropdown to see its stock across warehouses.
+          }
+        </td>
+      </tr>
+    </table>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25]"></mat-paginator>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>Guest Customer Information</h2>
+
+<mat-dialog-content [formGroup]="guestForm">
+  <div class="form-container" style="display: flex; flex-direction: column; gap: 10px; padding-top: 10px;">
+    <mat-form-field appearance="outline">
+      <mat-label>Guest Name</mat-label>
+      <input matInput formControlName="guestName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email Address</mat-label>
+      <input matInput formControlName="guestEmail">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Phone Number</mat-label>
+      <input matInput formControlName="guestPhone">
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (errorMessage()) {
+    <span style="color: #d32f2f; font-size: 0.8rem; margin-right: auto; display: flex; align-items: center; gap: 4px;">
+      <mat-icon style="font-size: 16px; width: 16px; height: 16px;">error_outline</mat-icon>
+      {{ errorMessage() }}
+    </span>
+  }
+
+  <button mat-button mat-dialog-close [disabled]="isProcessing()">CANCEL</button>
+  
+  <button mat-flat-button color="primary" 
+          [disabled]="guestForm.invalid || isProcessing()" 
+          (click)="confirm()">
+    {{ isProcessing() ? 'PROCESSING...' : 'CONFIRM & PAY' }}
+  </button>
+</mat-dialog-actions>

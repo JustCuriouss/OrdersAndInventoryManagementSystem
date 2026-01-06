@@ -1,0 +1,52 @@
+<div class="shop-wrapper">
+  <aside class="shop-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <mat-icon class="brand-icon">shopping_bag</mat-icon>
+        <span class="brand-text">
+          @if (userRole === 'SalesExecutive') {
+            Sales Portal
+          } @else {
+            My Shop
+          }
+        </span>
+      </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+      @if (userRole === 'Customer') {
+        <div class="nav-section-label">Shopping</div>
+        <a routerLink="/shop/customer/catalog" routerLinkActive="active">
+          <mat-icon>dashboard</mat-icon> <span>Catalog</span>
+        </a>
+        <a routerLink="/shop/customer/cart" routerLinkActive="active">
+          <mat-icon>shopping_cart</mat-icon> <span>My Cart</span>
+        </a>
+        <a routerLink="/shop/customer/my-orders" routerLinkActive="active">
+          <mat-icon>receipt_long</mat-icon> <span>My Orders</span>
+        </a>
+      }
+
+      @if (userRole === 'SalesExecutive') {
+        <div class="nav-section-label">Executive Tools</div>
+        <a routerLink="/shop/sales/catalog" routerLinkActive="active">
+          <mat-icon>inventory_2</mat-icon> <span>Catalog</span>
+        </a>
+        <a routerLink="/shop/sales/checkout" routerLinkActive="active">
+          <mat-icon>point_of_sale</mat-icon> <span>Checkout</span>
+        </a>
+        <a routerLink="/shop/sales/all-orders" routerLinkActive="active">
+          <mat-icon>assignment</mat-icon> <span>Executed Orders</span>
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="main-container">
+    <app-top-nav></app-top-nav>
+
+    <main class="shop-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

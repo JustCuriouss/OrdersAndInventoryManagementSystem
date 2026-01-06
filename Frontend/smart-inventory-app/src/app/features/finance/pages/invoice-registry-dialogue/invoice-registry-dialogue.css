@@ -1,0 +1,110 @@
+.invoice-paper { padding: 10px; color: #1e293b; }
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 20px;
+}
+
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo-icon { font-size: 40px; width: 40px; height: 40px; color: #059669; }
+.brand-text h1 { margin: 0; font-size: 1.4rem; font-weight: 800; color: #0f172a; }
+.brand-text span { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+
+.status-box {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+.paid { background: #dcfce7; color: #166534; }
+.pending { background: #fef3c7; color: #92400e; }
+
+.meta-section { display: flex; justify-content: space-between; margin-bottom: 30px; }
+.info-block { display: flex; flex-direction: column; }
+.info-block .label { font-size: 0.7rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+.info-block .value { font-size: 1rem; font-weight: 700; color: #1e293b; }
+.text-right { text-align: right; }
+
+.ledger-header {
+  display: flex;
+  background: #f8fafc;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #64748b;
+  border-radius: 8px;
+}
+.ledger-row {
+  display: flex;
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.col-desc { flex: 3; }
+.col-qty { flex: 0.5; text-align: center; }
+.col-price { flex: 1; text-align: right; }
+.col-total { flex: 1; text-align: right; font-weight: 700; }
+
+.footer-summary { margin-top: 24px; padding: 20px; background: #f1f5f9; border-radius: 12px; }
+.grand-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #059669;
+}
+
+.btn-pill { border-radius: 24px !important; padding: 0 24px !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  mat-dialog-container { box-shadow: none !important; }
+}
+
+.ledger-header, .ledger-row {
+  display: flex;
+  align-items: center;
+  /* Adds a consistent 20px gap between all columns */
+  gap: 20px; 
+  padding: 12px;
+}
+
+.ledger-header {
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #64748b;
+  border-radius: 8px;
+}
+
+.ledger-row {
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+/* Adjusting Flex Ratios for better spacing */
+.col-desc { 
+  flex: 4; /* Description gets the most space */
+}
+
+.col-qty { 
+  flex: 1; 
+  text-align: right; /* Changed to right-align for better number reading */
+}
+
+.col-price { 
+  flex: 1.5; 
+  text-align: right; 
+}
+
+.col-total { 
+  flex: 1.5; 
+  text-align: right; 
+  font-weight: 700; 
+}
